@@ -8,6 +8,7 @@ namespace MyOrderCart.Services
 	{
 		Task<List<Product>> GetProductsAsync(string category = null);
 		Task<List<Product>> GetProductsSortedAsync(bool descending);
+		Task<List<Product>> GetFirstProductsAsync();
 		Task<Product> GetProductAsync(int id);
 	}
 }
