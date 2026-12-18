@@ -38,7 +38,7 @@ namespace MyOrderCart.Services
 
         public async Task<List<Product>> GetFirstProductsAsync()
         {
-            var response = await HttpClient.GetAsync("/products?limit=5");
+            var response = await HttpClient.GetAsync("/products?limit=8");
             if (!response.IsSuccessStatusCode) return new List<Product>();
 
             var responseContent = await response.Content.ReadAsStringAsync();
