@@ -26,6 +26,16 @@ namespace MyOrderCart.Services
             return JsonConvert.DeserializeObject<List<Product>>(responseContent);
         }
 
+        public async Task<List<Product>> GetProductsSortedAsync(bool descending)
+        {
+            var path = descending ? "/products?sort=desc" : "/products?sort=asc";
+            var response = await HttpClient.GetAsync(path);
+            if (!response.IsSuccessStatusCode) throw new Exception("Failed to get sorted products from API");
+
+            var responseContent = await response.Content.ReadAsStringAsync();
+            return JsonConvert.DeserializeObject<List<Product>>(responseContent) ?? new List<Product>();
+        }
+
         public async Task<Product> GetProductAsync(int id)
         {
             var response = await HttpClient.GetAsync($"/products/{id}");
