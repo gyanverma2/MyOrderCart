@@ -20,9 +20,16 @@ namespace MyOrderCart.Controllers
         }
 
         [HttpGet("products")]
-        public async Task<IActionResult> Products()
+        public async Task<IActionResult> Products(string category)
         {
-            return Ok(await _products.GetProductsAsync());
+            return Ok(await _products.GetProductsAsync(category));
+        }
+
+        [HttpGet("products/{id}")]
+        public async Task<IActionResult> Product(int id)
+        {
+            var product = await _products.GetProductAsync(id);
+            return product == null ? NotFound() : Ok(product);
         }
 
         [Authorize]

@@ -15,9 +15,10 @@ namespace MyOrderCart.Services
             HttpClient = httpClient;
         }
 
-        public async Task<List<Product>> GetProductsAsync()
+        public async Task<List<Product>> GetProductsAsync(string category = null)
         {
-            var response = await HttpClient.GetAsync("/products");
+            var path = string.IsNullOrEmpty(category) ? "/products" : $"/products/category/{category}";
+            var response = await HttpClient.GetAsync(path);
             if (!response.IsSuccessStatusCode) throw new Exception("Failed to get products from API");
 
             var responseContent = await response.Content.ReadAsStringAsync();
