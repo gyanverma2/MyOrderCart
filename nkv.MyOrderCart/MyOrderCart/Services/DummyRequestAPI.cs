@@ -27,5 +27,14 @@ namespace MyOrderCart.Services
 
 			return false;
 		}
+
+		public async Task<bool> RefundOrderAsync(int orderId, double amount)
+		{
+			string json = JsonConvert.SerializeObject(new { orderId, amount });
+			StringContent httpContent = new StringContent(json, System.Text.Encoding.UTF8, "application/json");
+
+			var response = await HttpClient.PostAsync("/refunds", httpContent);
+			return response.IsSuccessStatusCode;
+		}
 	}
 }
