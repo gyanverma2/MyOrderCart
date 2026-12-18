@@ -24,5 +24,14 @@ namespace MyOrderCart.Services
             if (responseContent == null) return new List<Product>();
             return JsonConvert.DeserializeObject<List<Product>>(responseContent);
         }
+
+        public async Task<Product> GetProductAsync(int id)
+        {
+            var response = await HttpClient.GetAsync($"/products/{id}");
+            if (!response.IsSuccessStatusCode) return null;
+
+            var responseContent = await response.Content.ReadAsStringAsync();
+            return JsonConvert.DeserializeObject<Product>(responseContent);
+        }
     }
 }

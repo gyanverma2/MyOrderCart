@@ -7,5 +7,6 @@ namespace MyOrderCart.Services
 	public interface IFakeApiService
 	{
 		Task<List<Product>> GetProductsAsync();
+		Task<Product> GetProductAsync(int id);
 	}
 }
