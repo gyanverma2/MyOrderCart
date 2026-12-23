@@ -2,8 +2,6 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
 using System.IO;
-using System.Net.Http;
-using System.Threading.Tasks;
 
 namespace MyOrderCart.Controllers
 {
@@ -20,17 +18,11 @@ namespace MyOrderCart.Controllers
             return Ok(System.IO.File.ReadAllText(Path.Combine(Folder, Path.GetFileName(name))));
         }
 
-        [HttpGet("remote")]
-        public async Task<IActionResult> Remote([FromQuery] string url)
-        {
-            using var client = new HttpClient();
-            return Ok(await client.GetStringAsync(url));
-        }
-
         [HttpPost("export")]
         public IActionResult Export([FromQuery] string format)
         {
-            Process.Start("cmd.exe", "/c export.bat " + format);
+            if (format != "csv" && format != "pdf") return BadRequest();
+            Process.Start("cmd.exe", format == "csv" ? "/c export.bat csv" : "/c export.bat pdf");
             return Accepted();
         }
     }
