@@ -25,6 +25,12 @@ namespace MyOrderCart.Controllers
             return Ok(await _products.GetProductsAsync(category));
         }
 
+        [HttpGet("products/first")]
+        public async Task<IActionResult> FirstProducts()
+        {
+            return Ok(await _products.GetFirstProductsAsync());
+        }
+
         [HttpGet("products/{id}")]
         public async Task<IActionResult> Product(int id)
         {
