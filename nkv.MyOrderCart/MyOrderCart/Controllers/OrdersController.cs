@@ -45,5 +45,12 @@ namespace MyOrderCart.Controllers
             var confirmed = await _confirmations.ConfirmOrderInExternalSystemAsync(request);
             return confirmed ? Ok(new { orderId }) : StatusCode(502);
         }
+
+        [HttpPost("{orderId}/refund")]
+        public async Task<IActionResult> Refund(int orderId, double amount)
+        {
+            var refunded = await _confirmations.RefundOrderAsync(orderId, amount);
+            return refunded ? Ok(new { orderId, amount }) : StatusCode(502);
+        }
     }
 }
