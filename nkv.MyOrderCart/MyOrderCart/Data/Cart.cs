@@ -37,6 +37,7 @@ namespace MyOrderCart.Data
         #region JustForUI
         public DateTime LastAccessed { get; set; }
         public int TimeToLiveInSeconds { get; set; } = 60 * 60;
+        public string CouponCode { get; set; }
         #endregion
     }
 }

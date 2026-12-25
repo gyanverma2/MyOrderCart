@@ -11,6 +11,7 @@ namespace MyOrderCart.Data
         {
         }
         public DbSet<Cart> Orders { get; set; }
+        public DbSet<Refund> Refunds { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<Cart>()
